@@ -2,14 +2,20 @@
 #   investment types
 
 extend type Query {
+    # Investments
     getInvestments(params: GetInvestmentsInput): GetInvestmentsResponse
     getInvestmentById(params: GetInvestmentByIdInput!): GetInvestmentByIdResponse
     
+    # Dashboards
     getInvestmentPerformance(params: GetInvestmentPerformanceInput): GetInvestmentPerformanceResponse
+    getInvestmentSummary: GetInvestmentSummaryResponse!
+
+    # Statement
     getInvestmentStatements(params: GetInvestmentStatementsInput): GetInvestmentStatementsResponse
-    getInvestmentStatement(params: GetInvestmentStatementInput!): GetInvestmentStatementResponde
+    getInvestmentStatementById(params: GetInvestmentStatementInput!): GetInvestmentStatementResponde
     getStatementMetadata(params: GetStatementMetadataInput): GetStatementMetadataResponse
 
+    # Other
     getInvestmentObjectives(params: GetInvestmentObjectivesInput): GetInvestmentObjectivesResponse
     getInvestmentTypes: GetInvestmentTypesResponse
 }
@@ -255,4 +261,10 @@ type InvestmentType {
     description: String
     parentId: String
     investmentCategoryId: String
+}
+
+type GetInvestmentSummaryResponse {
+    totalInvested: Float!
+    lastMonthVariation: Float!
+    yearVariation: Float!
 }

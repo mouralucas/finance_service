@@ -73,7 +73,9 @@ async def get_investment_statements_resolver(
 
 
 @validate_graphql_input(GetStatementByIdRequest)
-async def get_statement(_, info: GraphQLResolveInfo, params: GetStatementByIdRequest):
+async def get_investment_statement_by_id(
+    _, info: GraphQLResolveInfo, params: GetStatementByIdRequest
+):
     statement = await InvestmentService(
         session=info.context["session"], user=info.context["user"]
     ).get_statement(id=params.id)
@@ -104,6 +106,9 @@ async def get_investment_performance_resolver(
     return performance
 
 
+async def get_invesment_summary():
+    pass
+
 @validate_graphql_input(GetObjectiveRequest)
 async def get_investment_objectives(
     _, info: GraphQLResolveInfo, params: GetObjectiveRequest
@@ -128,14 +133,17 @@ def bind_investment_resovlers(query: QueryType, mutation: MutationType):
     query.set_field(
         "getInvestmentPerformance", resolver=get_investment_performance_resolver
     )
+    query.set_field("getInvestmentSummary", resolver=get_invesment_summary)
     query.set_field("getStatementMetadata", resolver=get_statement_metadata_resolver)
     query.set_field(
         "getInvestmentStatements", resolver=get_investment_statements_resolver
     )
-    # TODO Change to *ById
-    query.set_field("getInvestmentStatement", resolver=get_statement)
+    query.set_field(
+        "getInvestmentStatementById", resolver=get_investment_statement_by_id
+    )
     query.set_field("getInvestmentObjectives", resolver=get_investment_objectives)
     query.set_field("getInvestmentTypes", resolver=get_investment_types)
 
+    # Mutations
     mutation.set_field("createInvestmentStatement", resolver=create_statement_resolver)
     mutation.set_field("updateInvestmentStatement", resolver=update_statement_resolver)
