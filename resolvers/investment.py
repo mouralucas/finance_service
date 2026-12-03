@@ -109,6 +109,7 @@ async def get_investment_performance_resolver(
 async def get_invesment_summary():
     pass
 
+
 @validate_graphql_input(GetObjectiveRequest)
 async def get_investment_objectives(
     _, info: GraphQLResolveInfo, params: GetObjectiveRequest

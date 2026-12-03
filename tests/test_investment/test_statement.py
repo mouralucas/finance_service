@@ -210,10 +210,10 @@ class TestStatement:
         )
 
         query = """
-            query GetInvestmentStatement(
+            query GetInvestmentStatementById(
                 $params: GetInvestmentStatementInput!
             ) {
-                getInvestmentStatement(params: $params) {
+                getInvestmentStatementById(params: $params) {
                     statement {
                         id
                         grossAmount
@@ -231,7 +231,7 @@ class TestStatement:
 
         assert response.status_code == status.HTTP_200_OK
         data = response.json()
-        updated_statement = data["data"]["getInvestmentStatement"]["statement"]
+        updated_statement = data["data"]["getInvestmentStatementById"]["statement"]
         assert updated_statement["id"] == str(statement.id)
         assert "grossAmount" in updated_statement
         assert updated_statement["grossAmount"] == new_gross_amount
@@ -244,10 +244,10 @@ class TestStatement:
         statement = statements[0]
 
         query = """
-            query GetInvestmentStatement (
+            query GetInvestmentStatementById (
                 $params: GetInvestmentStatementInput!
             ) {
-                getInvestmentStatement(params: $params) {
+                getInvestmentStatementById(params: $params) {
                     statement {
                         id
                         period
@@ -275,11 +275,11 @@ class TestStatement:
         data = response.json()
 
         assert "data" in data
-        assert "getInvestmentStatement" in data["data"]
-        assert "statement" in data["data"]["getInvestmentStatement"]
-        assert "id" in data["data"]["getInvestmentStatement"]["statement"]
+        assert "getInvestmentStatementById" in data["data"]
+        assert "statement" in data["data"]["getInvestmentStatementById"]
+        assert "id" in data["data"]["getInvestmentStatementById"]["statement"]
 
-        fetched_statement = data["data"]["getInvestmentStatement"]["statement"]
+        fetched_statement = data["data"]["getInvestmentStatementById"]["statement"]
         # The returned ID should be the same as the request
         assert fetched_statement["id"] == str(statement.id)
 
